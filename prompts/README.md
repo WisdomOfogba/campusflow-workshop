@@ -6,16 +6,18 @@ Canonical location: `campusflow-workshop/prompts/` (https://github.com/WisdomOfo
 
 ## Index
 
-| # | File | Title | Status | Main skills |
-| --- | --- | --- | --- | --- |
-| 00 | [00-infrastructure.md](00-infrastructure.md) | Infrastructure setup | Run (2026-12-18) | All skills (discovery) |
-| 01 | [01-design-research.md](01-design-research.md) | Design research | Placeholder | `ui-research`, `campusflow-asset-research` |
-| 02 | [02-design-system.md](02-design-system.md) | Design system | Placeholder | `campusflow-design`, `frontend-design` |
-| 03 | [03-project-setup.md](03-project-setup.md) | Project setup | Placeholder | `campusflow-code-quality` |
-| 04 | [04-ui-implementation.md](04-ui-implementation.md) | UI implementation | Placeholder | `campusflow-design`, `emil-design-eng` |
-| 05 | [05-functionality.md](05-functionality.md) | Functionality | Placeholder | `vercel-react-best-practices` |
-| 06 | [06-debugging.md](06-debugging.md) | Debugging | Placeholder | `systematic-debugging` |
-| 07 | [07-quality-review.md](07-quality-review.md) | Quality review | Placeholder | `campusflow-ui-review`, `accessibility` |
+| # | File | Objective | Depends on | Status | Main skills |
+| --- | --- | --- | --- | --- | --- |
+| 00 | [00-infrastructure.md](00-infrastructure.md) | Set up the stack, skills, research, assets and docs | — | Run (2026-12-18) | All (discovery) |
+| 01 | [01-design-research.md](01-design-research.md) | Turn references into evidence-based design decisions (`docs/DESIGN_RESEARCH.md`) | 00 | Ready; executed in reference | `ui-research`, `campusflow-asset-research`, `frontend-design` |
+| 02 | [02-design-system.md](02-design-system.md) | Final tokens (light/dark), type, spacing, radii, states, contrast proof | 01 | Ready | `campusflow-design`, `frontend-design`, `accessibility` |
+| 03 | [03-project-setup.md](03-project-setup.md) | Routes, layout, types, mock data, utilities | 02 | Ready | `campusflow-code-quality`, `vercel-react-best-practices` |
+| 04 | [04-ui-implementation.md](04-ui-implementation.md) | Complete static, responsive, accessible UI | 03 | Ready | `campusflow-design`, `emil-design-eng`, `vercel-composition-patterns`, `campusflow-ui-review` |
+| 05 | [05-functionality.md](05-functionality.md) | CRUD, filters, sort, localStorage, edge cases | 04 | Ready | `vercel-react-best-practices`, `campusflow-code-quality` |
+| 06 | [06-debugging.md](06-debugging.md) | One real (or labelled controlled) defect, debugged systematically (`docs/DEBUGGING_DEMO.md`) | 05 | Ready | `systematic-debugging`, `verification-before-completion` |
+| 07 | [07-quality-review.md](07-quality-review.md) | Accessibility, UX and code review with fixes (`docs/QUALITY_REVIEW.md`) | 05, 06 | Ready | `campusflow-ui-review`, `accessibility`, `web-design-guidelines`, `campusflow-code-quality` |
+
+Execution of each prompt in the instructor's `campusflow-reference` repository is tracked in that repository's `prompts/README.md` build log.
 
 ## Prompt format
 
@@ -28,6 +30,8 @@ Every prompt must be independently reusable: someone can paste it into a fresh C
 5. **Implementation instructions**: ordered, verifiable steps.
 6. **Acceptance criteria**: a checklist that can be ticked objectively.
 7. **Verification**: the exact commands and browser checks.
+8. **Expected deliverables**: the files the prompt produces.
+9. **Scope boundaries**: what is explicitly in and out of scope.
 
 ## Maintenance rules
 
