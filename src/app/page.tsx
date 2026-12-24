@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * Starter placeholder. This is NOT the CampusFlow dashboard.
- * The application UI is built during the workshop — start with prompts/01-design-research.md.
+ * The application UI is built during the workshop — start with step 1.1 in prompts/BUILD_PROMPTS.md.
  */
 export default function Home() {
   return (
@@ -28,8 +28,8 @@ export default function Home() {
       </h1>
       <p className="max-w-prose text-muted-foreground">
         This repository holds the tools, research and assets you need to build
-        CampusFlow. Open <code className="font-mono text-sm">prompts/README.md</code>{" "}
-        and work through the prompts in order.
+        CampusFlow. Open <code className="font-mono text-sm">prompts/BUILD_PROMPTS.md</code>{" "}
+        and work through the steps in order.
       </p>
     </main>
   );
