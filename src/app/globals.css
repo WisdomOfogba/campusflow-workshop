@@ -1,35 +1,109 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /*
- * CampusFlow — PROVISIONAL theme tokens.
+ * CampusFlow — "showroom" design system.
  *
- * These values come from the infrastructure research (see docs/DESIGN_GUIDELINES.md)
- * and the logo palette. They are intentionally minimal. Prompt 02 (design system)
- * finalises the full token set; do not scatter raw hex values through components —
- * extend these tokens instead.
+ * A brutalist-editorial study planner: a warm gray canvas (#e5e5e5), flat white
+ * cards with large radii, carbon-black inverted blocks, oversized condensed
+ * uppercase display type and mint / voltage-yellow micro accents. No shadows,
+ * no gradients. Every colour is declared once with light-dark() so the palette
+ * follows the system preference or an explicit data-theme choice. Contrast
+ * ratios live in docs/DESIGN_GUIDELINES.md.
  */
 :root {
-  --cf-ink: #172340; /* brand ink (logo tile, primary text) */
-  --cf-highlight: #f7c548; /* highlighter accent (logo check) — decorative, not for text */
-  --cf-background: #f6f7fb;
-  --cf-surface: #ffffff;
-  --cf-surface-muted: #eef1f7;
-  --cf-border: #d5dae6;
-  --cf-foreground: #172340;
-  --cf-muted-foreground: #5b6478;
-  --cf-focus: #2f5bea;
+  color-scheme: light dark;
+
+  /* Surfaces — level 0 canvas, 1 card, 2 inverted, 3 mist */
+  --cf-background: light-dark(#e5e5e5, #0b0b0b);
+  --cf-surface: light-dark(#ffffff, #171717);
+  --cf-surface-muted: light-dark(#f3f3f3, #1f1f1f);
+  --cf-surface-strong: light-dark(#e5e5e5, #2c2c2c);
+  --cf-border: light-dark(#d4d4d4, #383838);
+  --cf-border-strong: light-dark(#6e6e6e, #8f8f8f);
+
+  /* Text */
+  --cf-foreground: light-dark(#000000, #f5f5f5);
+  --cf-foreground-strong: light-dark(#000000, #ffffff);
+  /* Smoke #979797 is too faint for small text (2.85:1), so muted copy uses Slate. */
+  --cf-muted-foreground: light-dark(#444444, #cfcfcf);
+  --cf-subtle-foreground: light-dark(#5c5c5c, #b8b8b8);
+
+  /* Actions — carbon black in light, paper white in dark */
+  --cf-primary: light-dark(#000000, #ffffff);
+  --cf-primary-hover: light-dark(#262626, #e5e5e5);
+  --cf-primary-foreground: light-dark(#ffffff, #000000);
+  /* Mint chip is an accent surface: text on it is always black. */
+  --cf-highlight: light-dark(#000000, #d1ffca);
+  --cf-highlight-foreground: light-dark(#ffffff, #000000);
+  --cf-highlight-soft: light-dark(#d1ffca, #24331f);
+  --cf-focus: light-dark(#000000, #d1ffca);
+
+  /* Brand accents */
+  --cf-brand-violet: #d1ffca;
+  --cf-signal-blue: #fff100;
+  --cf-link: light-dark(#000000, #d1ffca);
+  --cf-mint: #d1ffca;
+  --cf-voltage: #fff100;
+  --cf-emerald: light-dark(#007a4d, #34d399);
+  --cf-teal: light-dark(#00695f, #2dd4bf);
+
+  /* Inverted block (always on carbon black, in both themes) */
+  --cf-inverted: #000000;
+  --cf-on-dark: #ffffff;
+  --cf-on-dark-muted: #c6c6c6;
+  --cf-card-dark: #000000;
+  --cf-mint-on-dark: #d1ffca;
+
+  /* Status — mint and yellow never carry small text, so statuses are ink / deep tones */
+  --cf-danger: light-dark(#a11237, #ff9db4);
+  --cf-danger-soft: light-dark(#fde8ef, #3a1728);
+  --cf-danger-strong: light-dark(#7d0d2a, #ffc2d0);
+  --cf-warning: light-dark(#6b4a00, #ffd84d);
+  --cf-warning-soft: light-dark(#fff1b8, #33290a);
+  --cf-success: light-dark(#005c3a, #7ef0b5);
+  --cf-success-soft: light-dark(#d1ffca, #16301f);
+  --cf-info: light-dark(#1b4d8f, #9cc7ff);
+  --cf-info-soft: light-dark(#e3edff, #15243d);
+
+  /* Starter compatibility token */
+  --cf-ink: light-dark(#000000, #f5f5f5);
+
+  /* Shape — 4–8px buttons/inputs, 24–32px cards, 48px pills, 64px hero surfaces */
+  --cf-radius-input: 8px;
+  --cf-radius-card: 24px;
+  --cf-radius-large: 32px;
+  --cf-radius-pill: 999px;
+  /* Flat by design: overlays are separated by a dimmed backdrop, not elevation. */
+  --cf-shadow-overlay: 0 0 0 1px light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
+  --cf-shadow-float: 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
+
+  /* Course hues — dots, left edges and soft tints only, never text. */
+  --course-1: light-dark(#4b2fd0, #b3a1ff);
+  --course-2: light-dark(#0058b3, #66b3ff);
+  --course-3: light-dark(#00704a, #34d399);
+  --course-4: light-dark(#b3135a, #ff8fb3);
+  --course-5: light-dark(#a63c00, #ffa06b);
+  --course-6: light-dark(#006b60, #2dd4bf);
+  --course-7: light-dark(#7a5200, #fbbf24);
+  --course-8: light-dark(#3f4a5a, #a9b8cc);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cf-background: #0e1526;
-    --cf-surface: #151e33;
-    --cf-surface-muted: #1c2740;
-    --cf-border: #2a3754;
-    --cf-foreground: #eef1f7;
-    --cf-muted-foreground: #a3adc2;
-    --cf-focus: #8aa6ff;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+[data-course="1"] { --course: var(--course-1); }
+[data-course="2"] { --course: var(--course-2); }
+[data-course="3"] { --course: var(--course-3); }
+[data-course="4"] { --course: var(--course-4); }
+[data-course="5"] { --course: var(--course-5); }
+[data-course="6"] { --course: var(--course-6); }
+[data-course="7"] { --course: var(--course-7); }
+[data-course="8"] { --course: var(--course-8); }
+[data-course] {
+  --course-tint: light-dark(
+    color-mix(in oklab, var(--course) 12%, #ffffff),
+    color-mix(in oklab, var(--course) 24%, #171717)
+  );
 }
 
 @theme inline {
@@ -38,17 +112,211 @@
   --color-background: var(--cf-background);
   --color-surface: var(--cf-surface);
   --color-surface-muted: var(--cf-surface-muted);
+  --color-surface-strong: var(--cf-surface-strong);
   --color-border: var(--cf-border);
+  --color-border-strong: var(--cf-border-strong);
   --color-foreground: var(--cf-foreground);
+  --color-foreground-strong: var(--cf-foreground-strong);
   --color-muted-foreground: var(--cf-muted-foreground);
+  --color-subtle-foreground: var(--cf-subtle-foreground);
+  --color-primary: var(--cf-primary);
+  --color-primary-hover: var(--cf-primary-hover);
+  --color-primary-foreground: var(--cf-primary-foreground);
+  --color-highlight-foreground: var(--cf-highlight-foreground);
+  --color-highlight-soft: var(--cf-highlight-soft);
   --color-focus: var(--cf-focus);
-  --font-sans: var(--font-figtree);
-  --font-display: var(--font-bricolage);
+  --color-brand-violet: var(--cf-brand-violet);
+  --color-signal-blue: var(--cf-signal-blue);
+  --color-link: var(--cf-link);
+  --color-mint: var(--cf-mint);
+  --color-voltage: var(--cf-voltage);
+  --color-emerald: var(--cf-emerald);
+  --color-teal: var(--cf-teal);
+  --color-danger: var(--cf-danger);
+  --color-danger-soft: var(--cf-danger-soft);
+  --color-danger-strong: var(--cf-danger-strong);
+  --color-warning: var(--cf-warning);
+  --color-warning-soft: var(--cf-warning-soft);
+  --color-success: var(--cf-success);
+  --color-success-soft: var(--cf-success-soft);
+  --color-info: var(--cf-info);
+  --color-info-soft: var(--cf-info-soft);
+
+  --radius-input: var(--cf-radius-input);
+  --radius-card: var(--cf-radius-card);
+  --radius-large: var(--cf-radius-large);
+  --radius-pill: var(--cf-radius-pill);
+
+  --shadow-overlay: var(--cf-shadow-overlay);
+  --shadow-float: var(--cf-shadow-float);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-body {
-  background: var(--cf-background);
+@layer base {
+  body {
+    background: var(--cf-background);
+    color: var(--cf-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * The condensed display face is only ever set large and uppercase (>= 24px,
+   * 0.9 line-height, tight tracking), never for body copy. Anton ships a single
+   * 400 weight, so headings never rely on synthetic bold.
+   */
+  h1 {
+    font-family: var(--cf-font-display-stack);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--cf-foreground-strong);
+  }
+
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    color: var(--cf-foreground-strong);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cf-focus);
+    outline-offset: 3px;
+  }
+
+  code {
+    font-family: var(--font-mono);
+  }
+}
+
+:root {
+  --cf-font-display-stack: var(--font-anton), "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+::selection {
+  background: #fff100;
+  color: #000000;
+}
+
+/* Utilities built from tokens. */
+.course-dot {
+  background-color: var(--course, var(--cf-border-strong));
+}
+
+.course-border {
+  border-left: 3px solid var(--course, var(--cf-border-strong));
+}
+
+.course-tint {
+  background-color: var(--course-tint, var(--cf-surface-muted));
+}
+
+.course-edge {
+  border-left-color: var(--course, var(--cf-border-strong));
+}
+
+/* Mono micro-labels used for eyebrows, numbered markers and metadata. */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Large display heading helper for page titles (48 -> 80 -> 130px). */
+.page-title {
+  font-family: var(--cf-font-display-stack);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+/* Secondary editorial heading: 20-28px uppercase. */
+.section-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Inverted carbon-black block with white type. */
+.on-inverted {
+  background-color: var(--cf-inverted);
+  color: var(--cf-on-dark);
+}
+
+/* The one brand motion moment: a heart-beat pop on the mint chip. */
+@keyframes cf-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cf-tick {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes cf-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pop {
+  animation: cf-pop 0.32s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.animate-tick path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: cf-tick 0.28s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.animate-fade-up {
+  animation: cf-fade-up 0.45s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes cf-strike {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Completion: the tick draws, then the title is struck through. */
+.task-title-done {
+  position: relative;
+}
+
+.task-title-done::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.task-title-done.animate-strike::after {
+  animation: cf-strike 0.3s cubic-bezier(0.33, 1, 0.68, 1) 0.2s both;
+}
+
+/* Native dialogs: we supply our own backdrop. */
+dialog {
   color: var(--cf-foreground);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,8 +324,14 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .task-title-done.animate-strike::after {
+    animation: none;
   }
 }
