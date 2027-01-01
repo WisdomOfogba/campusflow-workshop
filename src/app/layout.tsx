@@ -1,30 +1,54 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+﻿import type { Metadata, Viewport } from "next";
+import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import { AppShell } from "@/components/app-shell/app-shell";
 import "./globals.css";
 
-// Provisional typography (see docs/DESIGN_GUIDELINES.md → Typography research).
-const figtree = Figtree({
-  variable: "--font-figtree",
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
+  weight: "400",
+  display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "CampusFlow",
-  description: "A calm task and schedule companion for students.",
+  title: {
+    default: "Today · CampusFlow",
+    template: "%s · CampusFlow",
+  },
+  description:
+    "CampusFlow is a student task and timetable planner: today first, deadlines, classes and coursework in one calm view.",
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e5e5e5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${figtree.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="min-h-full font-sans">
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }
