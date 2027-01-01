@@ -177,7 +177,7 @@ function TaskForm({
                 name="course"
                 value={courseId}
                 onChange={(event) => setCourseId(event.target.value)}
-                className={cn(fieldBase, "h-11 pr-8", fieldOk)}
+                className={cn(fieldBase, "h-11 pr-10", fieldOk)}
               >
                 <option value="">No course</option>
                 {COURSES.map((course) => (

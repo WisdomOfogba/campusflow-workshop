@@ -202,6 +202,55 @@
   color: #000000;
 }
 
+/*
+ * Native selects: strip the OS chrome so the closed control is drawn by our own
+ * classes, and style the options + chevron for the showroom palette (light and dark).
+ */
+@layer base {
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.1rem 1.1rem;
+    text-overflow: ellipsis;
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  :root[data-theme="dark"] select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f5f5f5' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
+  }
+
+  :root[data-theme="light"] select,
+  :root:not([data-theme]) select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f5f5f5' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
+    }
+  }
+
+  select:focus-visible {
+    outline: 2px solid var(--cf-focus);
+    outline-offset: 0;
+  }
+
+  select option {
+    background-color: light-dark(#ffffff, #171717);
+    color: light-dark(#000000, #f5f5f5);
+    font-weight: 500;
+  }
+
+  select option:checked {
+    background-color: light-dark(#000000, #d1ffca);
+    color: light-dark(#ffffff, #000000);
+  }
+}
+
 /* Utilities built from tokens. */
 .course-dot {
   background-color: var(--course, var(--cf-border-strong));

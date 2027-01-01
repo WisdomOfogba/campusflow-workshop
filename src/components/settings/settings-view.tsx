@@ -3,10 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowPathIcon,
-  BellAlertIcon,
   ComputerDesktopIcon,
   MoonIcon,
-  ShieldCheckIcon,
   SunIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
@@ -16,7 +14,6 @@ import { useTasks } from "@/hooks/use-tasks";
 import { useUi } from "@/components/app-shell/ui-context";
 import { Button } from "@/components/ui/button";
 import { NativeDialog } from "@/components/ui/native-dialog";
-import { StatusPill } from "@/components/ui/status-pill";
 
 type PendingAction = "reset" | "clear" | null;
 
@@ -27,7 +24,7 @@ const THEMES: { value: ThemePreference; label: string; description: string; icon
 ];
 
 export function SettingsView() {
-  const { status, tasks, theme, showSampleNotice, loadNotice } = useTasks();
+  const { status, tasks, theme } = useTasks();
   const { announce } = useUi();
   const [pending, setPending] = useState<PendingAction>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -51,7 +48,6 @@ export function SettingsView() {
 
   const openTasks = tasks.filter((task) => task.completedAt === null).length;
   const completed = tasks.length - openTasks;
-  const storageOk = loadNotice !== "storage-unavailable" && taskStore.isStorageUsable();
 
   const confirm = () => {
     if (pending === "reset") {
@@ -72,15 +68,14 @@ export function SettingsView() {
           Settings
         </h1>
         <p className="mt-3 max-w-[58ch] text-base leading-7 text-muted-foreground">
-          Tune how CampusFlow looks and manage the tasks saved in this browser.
+          Tune how CampusFlow looks and manage your tasks.
         </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         {[
           { label: "Open tasks", value: openTasks },
           { label: "Completed tasks", value: completed },
-          { label: "Saved in browser", value: storageOk ? "Yes" : "No" },
         ].map((stat) => (
           <div key={stat.label} className="rounded-card bg-surface px-5 py-5">
             <p className="font-display text-5xl leading-[0.9] tracking-[-0.03em] text-foreground-strong tabular-nums">{stat.value}</p>
@@ -91,7 +86,7 @@ export function SettingsView() {
 
       <section aria-labelledby={headingId} className="mt-6 rounded-card bg-surface p-5 sm:p-7">
         <h2 id={headingId} className="section-title text-[22px] text-foreground-strong">Appearance</h2>
-        <p className="mt-1.5 text-sm leading-6 text-muted-foreground">Choose a theme for this browser. System follows your device.</p>
+        <p className="mt-1.5 text-sm leading-6 text-muted-foreground">Choose a theme. System follows your device.</p>
         <div role="radiogroup" aria-labelledby={headingId} className="mt-4 grid gap-2.5 sm:grid-cols-3">
           {THEMES.map((option) => {
             const Icon = option.icon;
@@ -133,38 +128,10 @@ export function SettingsView() {
         </div>
       </section>
 
-      <section aria-labelledby="settings-notice-heading" className="mt-6 rounded-card bg-surface p-5 sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h2 id="settings-notice-heading" className="section-title flex items-center gap-2 text-[20px] text-foreground-strong">
-              <BellAlertIcon aria-hidden="true" className="size-5 text-foreground" />
-              Sample data notice
-            </h2>
-            <p className="mt-1.5 max-w-[56ch] text-sm leading-6 text-muted-foreground">
-              New visitors see a short note explaining that the planner starts with sample tasks. You can dismiss it here for this visit.
-            </p>
-          </div>
-          {showSampleNotice ? (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                taskStore.dismissSampleNotice();
-                announce("Sample data notice dismissed.");
-              }}
-            >
-              Dismiss notice
-            </Button>
-          ) : (
-            <StatusPill tone="neutral">Already dismissed</StatusPill>
-          )}
-        </div>
-      </section>
-
       <section aria-labelledby="settings-data-heading" className="mt-6 rounded-card bg-surface p-5 sm:p-7">
         <h2 id="settings-data-heading" className="section-title text-[22px] text-foreground-strong">Your data</h2>
         <p className="mt-1.5 max-w-[60ch] text-sm leading-6 text-muted-foreground">
-          Everything lives in this browser under <code className="rounded-md bg-surface-strong px-1.5 py-0.5 text-[13px] text-foreground">campusflow:v1</code>. Nothing is sent to a server.
+          Start fresh with the original tasks or wipe everything and plan from a blank page.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => setPending("reset")}>
@@ -176,12 +143,6 @@ export function SettingsView() {
             Clear all tasks
           </Button>
         </div>
-        <p className="mt-4 flex items-start gap-2 text-[13px] leading-5 text-muted-foreground">
-          <ShieldCheckIcon aria-hidden="true" className={cn("mt-0.5 size-4 shrink-0", storageOk ? "text-success" : "text-danger")} />
-          {storageOk
-            ? "Browser storage is working, so your changes survive reloads on this device."
-            : "Browser storage is unavailable, so changes only last until you close this tab."}
-        </p>
       </section>
 
       <section aria-labelledby="settings-about-heading" className="on-inverted mt-6 rounded-large px-6 py-7 sm:px-8 sm:py-9">
@@ -209,7 +170,7 @@ export function SettingsView() {
           </h2>
           <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
             {pending === "clear"
-              ? "Every task, note and subtask saved in this browser will be removed. This can't be undone."
+              ? "Every task, note and subtask will be removed. This can't be undone."
               : "Your current tasks, notes and subtasks will be replaced with the original sample set."}
           </p>
           <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

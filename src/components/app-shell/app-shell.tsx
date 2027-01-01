@@ -286,17 +286,9 @@ function MobileFab() {
 /* ── Notices ─────────────────────────────────────────────────────────────── */
 
 function Notices() {
-  const { status, showSampleNotice, loadNotice, writeFailed } = useTasks();
+  const { status, loadNotice, writeFailed } = useTasks();
   if (status !== "ready") return null;
   const notices: { key: string; tone: "violet" | "warning" | "danger"; text: string; onDismiss: () => void }[] = [];
-  if (showSampleNotice) {
-    notices.push({
-      key: "sample",
-      tone: "violet",
-      text: "You are looking at sample tasks so the planner feels alive. Tick, edit or delete anything — your changes are saved in this browser.",
-      onDismiss: () => taskStore.dismissSampleNotice(),
-    });
-  }
   if (loadNotice === "corrupt-data") {
     notices.push({
       key: "corrupt",
@@ -341,7 +333,7 @@ function Notices() {
           />
           <p className="flex-1 leading-6">{notice.text}</p>
           <Button variant="outline" size="sm" onClick={notice.onDismiss} className="shrink-0">
-            {notice.key === "sample" ? "Got it" : "Dismiss"}
+            Dismiss
           </Button>
         </div>
       ))}

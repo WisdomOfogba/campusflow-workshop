@@ -53,7 +53,7 @@ function FilterSelect({
       <label htmlFor={id} className="mb-1.5 block mono-label text-muted-foreground">
         {label}
       </label>
-      <select id={id} value={value} onChange={(event) => onChange(event.target.value)} className={cn(controlClass, "pr-8")}>
+      <select id={id} value={value} onChange={(event) => onChange(event.target.value)} className={cn(controlClass, "pr-10")}>
         {children}
       </select>
     </div>
